@@ -12,6 +12,10 @@ public partial class Form1 : Form
     private DataGridView _starshipGrid = null!;
     private ListBox _targetList = null!;
     private TextBox _starshipDescription = null!;
+    private ComboBox _travelModeSelector = null!;
+    private TrackBar _speedSlider = null!;
+    private Label _speedReadout = null!;
+    private bool _updatingTravelControls;
 
     public Form1()
     {
@@ -100,13 +104,25 @@ public partial class Form1 : Form
             _targetList.Items.Add(target);
         _targetList.SelectedIndexChanged += (_, _) => AssignSelectedDestination();
 
-        lists.Controls.Add(_targetList, 1, 1);
-        lists.SetRowSpan(_targetList, 2);
+        var destinationControls = new TableLayoutPanel
+        {
+            ColumnCount = 1,
+            RowCount = 2,
+            Dock = DockStyle.Fill,
+            Margin = new Padding(0)
+        };
+        destinationControls.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        destinationControls.RowStyles.Add(new RowStyle(SizeType.Percent, 58));
+        destinationControls.RowStyles.Add(new RowStyle(SizeType.Percent, 42));
+        destinationControls.Controls.Add(_targetList, 0, 0);
+        destinationControls.Controls.Add(CreateTravelEditor(), 0, 1);
+        lists.Controls.Add(destinationControls, 1, 1);
+        lists.SetRowSpan(destinationControls, 2);
         overview.Controls.Add(lists);
 
         var randomizeButton = new Button
         {
-            Text = "RANDOMIZE DESTINATIONS",
+            Text = "RANDOMIZE",
             AutoSize = true,
             Height = 40,
             BackColor = Color.FromArgb(36, 57, 72),
@@ -144,6 +160,76 @@ public partial class Form1 : Form
         Controls.Add(page);
         UpdateShipRows();
         UpdateSelectedShipDescription();
+    }
+
+    private Control CreateTravelEditor()
+    {
+        var editor = new TableLayoutPanel
+        {
+            ColumnCount = 1,
+            RowCount = 4,
+            Dock = DockStyle.Fill,
+            BackColor = CardColor,
+            Padding = new Padding(18, 18, 24, 6),
+            Margin = new Padding(0, 12, 12, 0)
+        };
+        editor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        editor.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+        editor.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
+        editor.RowStyles.Add(new RowStyle(SizeType.Absolute, 74));
+        editor.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+
+        editor.Controls.Add(new Label
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = false,
+            Text = "TRAVEL MODE",
+            TextAlign = ContentAlignment.MiddleLeft,
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            ForeColor = AccentColor,
+            BackColor = Color.Transparent,
+            Margin = new Padding(0, 0, 0, 9)
+        }, 0, 0);
+
+        _travelModeSelector = new ComboBox
+        {
+            Dock = DockStyle.Fill,
+            DropDownStyle = ComboBoxStyle.DropDownList,
+            BackColor = PageColor,
+            ForeColor = PrimaryTextColor,
+            Font = new Font("Segoe UI", 9F),
+            Margin = new Padding(0, 3, 0, 12)
+        };
+        _travelModeSelector.Items.AddRange(new object[] { "Docked", "Sublight", "FTL" });
+        _travelModeSelector.SelectedIndexChanged += (_, _) => ApplySelectedTravelMode();
+        editor.Controls.Add(_travelModeSelector, 0, 1);
+
+        _speedSlider = new TrackBar
+        {
+            Dock = DockStyle.Fill,
+            BackColor = CardColor,
+            Minimum = 0,
+            Maximum = 80,
+            TickFrequency = 10,
+            TickStyle = TickStyle.BottomRight,
+            SmallChange = 1,
+            LargeChange = 10,
+            Margin = new Padding(0)
+        };
+        _speedSlider.ValueChanged += (_, _) => ApplySelectedSpeed();
+        editor.Controls.Add(_speedSlider, 0, 2);
+
+        _speedReadout = new Label
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = false,
+            TextAlign = ContentAlignment.MiddleLeft,
+            ForeColor = SecondaryTextColor,
+            BackColor = Color.Transparent,
+            Font = new Font("Segoe UI", 9F)
+        };
+        editor.Controls.Add(_speedReadout, 0, 3);
+        return editor;
     }
 
     private ListBox CreateSelectionList()
@@ -246,6 +332,8 @@ public partial class Form1 : Form
             _starshipGrid.Rows[i].Cells["ETA"].Value =
                 starship.TravelMode == TravelMode.Docked
                     ? "Docked"
+                    : starship.TravelSpeedFractionOfLight <= 0
+                        ? "Stopped"
                     : target is null ? "--" : FormatDuration(eta);
         }
     }
@@ -257,7 +345,110 @@ public partial class Form1 : Form
 
         var index = _starshipGrid.SelectedRows[0].Index;
         if (index >= 0 && index < _starships.Count)
+        {
             _starshipDescription.Text = _starships[index].Description;
+            UpdateTravelControls(_starships[index]);
+        }
+    }
+
+    private void UpdateTravelControls(Starship starship)
+    {
+        _updatingTravelControls = true;
+        try
+        {
+            _travelModeSelector.SelectedIndex = (int)starship.TravelMode;
+            switch (starship.TravelMode)
+            {
+                case TravelMode.Docked:
+                    _speedSlider.Value = _speedSlider.Minimum;
+                    _speedSlider.Maximum = 80;
+                    _speedSlider.Minimum = 0;
+                    _speedSlider.Value = 0;
+                    _speedSlider.Enabled = false;
+                    _speedReadout.Text = "Docked - 0% c";
+                    break;
+                case TravelMode.Sublight:
+                    _speedSlider.Value = Math.Clamp(_speedSlider.Value, 0, 80);
+                    _speedSlider.Maximum = 80;
+                    _speedSlider.Minimum = 0;
+                    _speedSlider.TickFrequency = 10;
+                    _speedSlider.Enabled = true;
+                    _speedSlider.Value = Math.Clamp(
+                        (int)Math.Round(starship.TravelSpeedFractionOfLight * 100), 0, 80);
+                    _speedReadout.Text = $"{_speedSlider.Value}% of light speed";
+                    break;
+                case TravelMode.FasterThanLight:
+                    _speedSlider.Value = Math.Max(_speedSlider.Value, 1);
+                    _speedSlider.Maximum = 6000;
+                    _speedSlider.Minimum = 1;
+                    _speedSlider.TickFrequency = 500;
+                    _speedSlider.Enabled = true;
+                    _speedSlider.Value = Math.Clamp(
+                        (int)Math.Round(starship.TravelSpeedFractionOfLight), 1, 6000);
+                    _speedReadout.Text = $"{_speedSlider.Value:N0} times light speed";
+                    break;
+            }
+        }
+        finally
+        {
+            _updatingTravelControls = false;
+        }
+    }
+
+    private void ApplySelectedTravelMode()
+    {
+        if (_updatingTravelControls ||
+            _starshipGrid.SelectedRows.Count == 0 ||
+            _travelModeSelector.SelectedIndex < 0)
+            return;
+
+        var index = _starshipGrid.SelectedRows[0].Index;
+        if (index < 0 || index >= _starships.Count)
+            return;
+
+        var starship = _starships[index];
+        var mode = (TravelMode)_travelModeSelector.SelectedIndex;
+        var speed = mode switch
+        {
+            TravelMode.Docked => 0,
+            TravelMode.Sublight => starship.TravelMode == TravelMode.Sublight
+                ? starship.TravelSpeedFractionOfLight
+                : 0.4,
+            TravelMode.FasterThanLight => starship.TravelMode == TravelMode.FasterThanLight
+                ? starship.TravelSpeedFractionOfLight
+                : 1,
+            _ => 0
+        };
+
+        starship.SetTravelMode(mode, speed);
+        UpdateTravelControls(starship);
+        UpdateShipRows();
+    }
+
+    private void ApplySelectedSpeed()
+    {
+        if (_updatingTravelControls || _starshipGrid.SelectedRows.Count == 0)
+            return;
+
+        var index = _starshipGrid.SelectedRows[0].Index;
+        if (index < 0 || index >= _starships.Count)
+            return;
+
+        var starship = _starships[index];
+        var speed = starship.TravelMode switch
+        {
+            TravelMode.Sublight => _speedSlider.Value / 100.0,
+            TravelMode.FasterThanLight => _speedSlider.Value,
+            _ => 0
+        };
+        starship.SetTravelMode(starship.TravelMode, speed);
+        _speedReadout.Text = starship.TravelMode switch
+        {
+            TravelMode.Sublight => $"{_speedSlider.Value}% of light speed",
+            TravelMode.FasterThanLight => $"{_speedSlider.Value:N0} times light speed",
+            _ => "Docked - 0% c"
+        };
+        UpdateShipRows();
     }
 
     private void AssignSelectedDestination()
@@ -315,15 +506,13 @@ public partial class Form1 : Form
     {
         if (starship.TravelMode == TravelMode.Docked || distanceLy <= 0)
             return 0;
+        if (starship.TravelSpeedFractionOfLight <= 0)
+            return double.PositiveInfinity;
+        if (starship.TravelMode == TravelMode.FasterThanLight)
+            return distanceLy / starship.TravelSpeedFractionOfLight;
 
-        var maxBeta = starship.TravelMode == TravelMode.Sublight
-            ? starship.TravelSpeedFractionOfLight
-            : 0.8;
-        var coastSpeedFraction = starship.TravelMode == TravelMode.FasterThanLight
-            ? starship.TravelSpeedFractionOfLight
-            : maxBeta;
-
-        return CalculateTravelYears(distanceLy, maxBeta, coastSpeedFraction);
+        var maxBeta = starship.TravelSpeedFractionOfLight;
+        return CalculateTravelYears(distanceLy, maxBeta, maxBeta);
     }
 
     private static double CalculateTravelYears(double distanceLy, double rampMaxBeta, double coastSpeedFraction)
@@ -582,6 +771,18 @@ public sealed class Starship
     public void AssignRandomDestination(IReadOnlyList<AstronomyTarget> targets)
     {
         Destination = targets.Count == 0 ? null : targets[Random.Shared.Next(targets.Count)];
+    }
+
+    public void SetTravelMode(TravelMode mode, double speedFractionOfLight)
+    {
+        TravelMode = mode;
+        TravelSpeedFractionOfLight = mode switch
+        {
+            TravelMode.Docked => 0,
+            TravelMode.Sublight => Math.Clamp(speedFractionOfLight, 0, 0.8),
+            TravelMode.FasterThanLight => Math.Clamp(speedFractionOfLight, 1, 6000),
+            _ => throw new ArgumentOutOfRangeException(nameof(mode))
+        };
     }
 
     public override string ToString()
