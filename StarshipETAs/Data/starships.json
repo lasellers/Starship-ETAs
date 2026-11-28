@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "starships": [
+    {
+      "id": "nova-lynx",
+      "name": "Nova Lynx",
+      "class": "Survey courier",
+      "cruiseSpeedFractionOfLight": 0.08,
+      "description": "Designed by propulsion engineer Sera Venn and built at the Kestrel Reach orbital yards, the Nova Lynx began service 18 years ago as a rapid-response survey courier. Its compact frame and replaceable sensor pods made it a favorite of independent cartographers charting newly opened routes. The ship has crossed the Perseid trade lanes dozens of times and still carries the original hand-painted silver lynx on its bow."
+    },
+    {
+      "id": "celestial-warden",
+      "name": "Celestial Warden",
+      "class": "Patrol cruiser",
+      "cruiseSpeedFractionOfLight": 0.12,
+      "description": "The Celestial Warden was designed by the Asterion Fleet Works design bureau and assembled at the Meridian Ring shipyards. Commissioned 32 years ago, it spent its first decade escorting civilian convoys through the volatile Nacre Expanse. After a major refit, it returned to service as a long-range patrol cruiser; its veteran crew and unusually capable sensor suite have since helped avert several navigational emergencies."
+    },
+    {
+      "id": "erebus-drift",
+      "name": "Erebus Drift",
+      "class": "Deep-space tender",
+      "cruiseSpeedFractionOfLight": 0.05,
+      "description": "Built 27 years ago at the Halloway Foundry, the Erebus Drift was designed by systems architect Olan Marr for repair and supply work far beyond established ports. Its modular machine shops and redundant life-support systems were shaped by a difficult early mission, when the tender kept a disabled research flotilla operational for eleven months. It has worked the outer routes ever since, earning a reputation as a ship that can be trusted to bring everyone home."
+    },
+    {
+      "id": "helios-krait",
+      "name": "Helios Krait",
+      "class": "Solar runner",
+      "cruiseSpeedFractionOfLight": 0.18,
+      "description": "The Helios Krait was designed by the Sunward Dynamics racing division and built at the Vesta Orbital Forge 12 years ago. Originally a testbed for high-output drive systems, it was converted into a commercial solar runner after its prototype trials proved exceptionally reliable. Its narrow profile and responsive handling are prized by pilots who know the crowded inner-system lanes, though its engineering crew insists that speed never excuses skipping a safety check."
+    },
+    {
+      "id": "vesper-anchor",
+      "name": "Vesper Anchor",
+      "class": "Science frigate",
+      "cruiseSpeedFractionOfLight": 0.10,
+      "description": "Designed by xenobiologist Dr. Imani Ro and constructed at the Pelagos Science Docks, the Vesper Anchor has spent 21 years supporting long-duration field research. Its laboratories were designed to be reconfigured between missions, and its probe bay has deployed instruments to study dust clouds, dormant stations, and unusual planetary atmospheres. The frigate's name comes from its first expedition, when it held position beside a drifting habitat until rescue arrived."
+    },
+    {
+      "id": "orion-wisp",
+      "name": "Orion Wisp",
+      "class": "Interstellar yacht",
+      "cruiseSpeedFractionOfLight": 0.07,
+      "description": "The Orion Wisp was commissioned by explorer and patron Talen Quill, designed by the Lumen Atelier, and built at the Arclight Yards 9 years ago. Though outfitted for comfort, it has completed six extended interstellar expeditions carrying small crews of scientists, artists, and historians. Its current captain has preserved the ship's original observation lounge, where generations of passengers have recorded the stars they saw on the way."
+    }
+  ]
+}

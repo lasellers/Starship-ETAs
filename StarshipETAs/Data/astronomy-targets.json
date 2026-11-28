@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-11-26",
+  "distanceNotes": [
+    "Solar-system distances are geocentric ranges from NASA/JPL Horizons at 2026-11-26 00:00 UTC and are stored in AU. They change continuously.",
+    "Exoplanet distances are the NASA Exoplanet Archive host-star distances, converted from parsecs to light-years. The planet's own orbital distance is negligible at this scale.",
+    "Other star and deep-sky distances are rounded starter estimates, not live catalog measurements."
+  ],
+  "sources": [
+    {
+      "id": "jpl-horizons",
+      "name": "NASA/JPL Horizons API",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "description": "Geocentric apparent ranges for solar-system bodies, queried for 2026-11-26 00:00 UTC."
+    },
+    {
+      "id": "nasa-exoplanet-archive",
+      "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Csy_dist+from+pscomppars+where+pl_name+in+('Proxima+Cen+b'%2C'TRAPPIST-1+e'%2C'Kepler-22+b'%2C'Kepler-186+f'%2C'Kepler-452+b'%2C'55+Cnc+e'%2C'HD+189733+b'%2C'K2-18+b'%2C'51+Peg+b')&format=csv",
+      "description": "Downloaded planet names, host stars, and host-star distances (sy_dist, in parsecs); distances here are converted to light-years."
+    },
+    {
+      "id": "curated-estimate",
+      "name": "Curated rounded estimates",
+      "url": "https://ned.ipac.caltech.edu/",
+      "additionalReference": "https://simbad.cds.unistra.fr/",
+      "description": "Starter estimates for common stars and deep-sky objects. These entries are not a direct export from either reference catalog."
+    }
+  ],
+  "objects": [
+    {
+      "id": "sun",
+      "name": "Sun",
+      "type": "Star",
+      "distanceFromEarth": { "value": 0.98702954068299, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "The star at the center of our Solar System.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 1.11924794813437, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "The smallest planet and the closest planet to the Sun.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 0.3937033431565, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A rocky planet with a dense, hot atmosphere.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 0, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "Our home planet.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "type": "Natural satellite",
+      "distanceFromEarth": { "value": 0.00240209788044, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "Earth's natural satellite.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 1.22108102134449, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A rocky planet known for its reddish appearance.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "ceres",
+      "name": "Ceres",
+      "type": "Dwarf planet",
+      "distanceFromEarth": { "value": 1.88970415735234, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "The largest object in the asteroid belt.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 5.11054736693514, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "The largest planet in the Solar System.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 8.8253592965941, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A gas giant best known for its prominent ring system.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "type": "Natural satellite",
+      "distanceFromEarth": { "value": 8.81742315540481, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "Saturn's largest moon, with lakes and seas of liquid hydrocarbons.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "uranus",
+      "name": "Uranus",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 18.4441012923576, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "An ice giant with a strongly tilted axis of rotation.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "type": "Planet",
+      "distanceFromEarth": { "value": 29.4014321175782, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A distant ice giant with powerful winds.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto",
+      "type": "Dwarf planet",
+      "distanceFromEarth": { "value": 36.1350111917113, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A dwarf planet in the Kuiper Belt.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "1p-halley",
+      "name": "1P/Halley",
+      "type": "Comet",
+      "distanceFromEarth": { "value": 34.5669712693934, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A famous short-period comet that returns to the inner Solar System.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "2p-encke",
+      "name": "2P/Encke",
+      "type": "Comet",
+      "distanceFromEarth": { "value": 3.32111242368047, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A short-period comet with one of the shortest known orbital periods.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "67p-churyumov-gerasimenko",
+      "name": "67P/Churyumov-Gerasimenko",
+      "type": "Comet",
+      "distanceFromEarth": { "value": 5.15339414176577, "unit": "AU" },
+      "distanceAsOf": "2026-11-26T00:00:00Z",
+      "description": "A periodic comet visited by ESA's Rosetta mission.",
+      "sourceId": "jpl-horizons"
+    },
+    {
+      "id": "proxima-centauri",
+      "name": "Proxima Centauri",
+      "type": "Star",
+      "distanceFromEarth": { "value": 4.246, "unit": "ly" },
+      "description": "The closest known star to the Solar System.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "alpha-centauri",
+      "name": "Alpha Centauri",
+      "type": "Star system",
+      "distanceFromEarth": { "value": 4.37, "unit": "ly" },
+      "description": "A nearby triple-star system that includes Alpha Centauri A and B.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "barnards-star",
+      "name": "Barnard's Star",
+      "type": "Star",
+      "distanceFromEarth": { "value": 5.96, "unit": "ly" },
+      "description": "A nearby red dwarf with a high apparent motion across the sky.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "sirius",
+      "name": "Sirius",
+      "type": "Star",
+      "distanceFromEarth": { "value": 8.6, "unit": "ly" },
+      "description": "The brightest star in Earth's night sky.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "vega",
+      "name": "Vega",
+      "type": "Star",
+      "distanceFromEarth": { "value": 25, "unit": "ly" },
+      "description": "A bright star in the constellation Lyra.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "betelgeuse",
+      "name": "Betelgeuse",
+      "type": "Star",
+      "distanceFromEarth": { "value": 548, "unit": "ly" },
+      "description": "A red supergiant star in the constellation Orion.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "polaris",
+      "name": "Polaris",
+      "type": "Star",
+      "distanceFromEarth": { "value": 446, "unit": "ly" },
+      "description": "The current northern pole star.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "proxima-centauri-b",
+      "name": "Proxima Centauri b",
+      "type": "Exoplanet",
+      "hostStar": "Proxima Centauri",
+      "distanceFromEarth": { "value": 4.244, "unit": "ly" },
+      "description": "A planet orbiting the nearest known star to the Solar System.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "51-pegasi-b",
+      "name": "51 Pegasi b",
+      "type": "Exoplanet",
+      "hostStar": "51 Pegasi",
+      "distanceFromEarth": { "value": 50.43, "unit": "ly" },
+      "description": "The first exoplanet discovered orbiting a Sun-like star.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "55-cancri-e",
+      "name": "55 Cancri e",
+      "type": "Exoplanet",
+      "hostStar": "55 Cancri",
+      "distanceFromEarth": { "value": 41.048, "unit": "ly" },
+      "description": "A hot super-Earth orbiting a nearby Sun-like star.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "trappist-1-e",
+      "name": "TRAPPIST-1 e",
+      "type": "Exoplanet",
+      "hostStar": "TRAPPIST-1",
+      "distanceFromEarth": { "value": 40.541, "unit": "ly" },
+      "description": "One of seven known planets orbiting the TRAPPIST-1 red dwarf.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "hd-189733-b",
+      "name": "HD 189733 b",
+      "type": "Exoplanet",
+      "hostStar": "HD 189733",
+      "distanceFromEarth": { "value": 64.461, "unit": "ly" },
+      "description": "A well-studied hot Jupiter known for its deep blue appearance.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "k2-18-b",
+      "name": "K2-18 b",
+      "type": "Exoplanet",
+      "hostStar": "K2-18",
+      "distanceFromEarth": { "value": 124.026, "unit": "ly" },
+      "description": "A sub-Neptune orbiting within its star's habitable zone.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "kepler-186-f",
+      "name": "Kepler-186 f",
+      "type": "Exoplanet",
+      "hostStar": "Kepler-186",
+      "distanceFromEarth": { "value": 579.233, "unit": "ly" },
+      "description": "An Earth-size planet orbiting within the habitable zone of its star.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "kepler-22-b",
+      "name": "Kepler-22 b",
+      "type": "Exoplanet",
+      "hostStar": "Kepler-22",
+      "distanceFromEarth": { "value": 634.837, "unit": "ly" },
+      "description": "An exoplanet orbiting within the habitable zone of a Sun-like star.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "kepler-452-b",
+      "name": "Kepler-452 b",
+      "type": "Exoplanet",
+      "hostStar": "Kepler-452",
+      "distanceFromEarth": { "value": 1799.491, "unit": "ly" },
+      "description": "A super-Earth-size exoplanet orbiting within its star's habitable zone.",
+      "sourceId": "nasa-exoplanet-archive",
+      "distanceBasis": "Host-star distance"
+    },
+    {
+      "id": "orion-nebula",
+      "name": "Orion Nebula (M42)",
+      "type": "Nebula",
+      "distanceFromEarth": { "value": 1344, "unit": "ly" },
+      "description": "A bright star-forming region visible in the constellation Orion.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "crab-nebula",
+      "name": "Crab Nebula (M1)",
+      "type": "Supernova remnant",
+      "distanceFromEarth": { "value": 6500, "unit": "ly" },
+      "description": "The expanding remnant of a supernova recorded in 1054.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "ring-nebula",
+      "name": "Ring Nebula (M57)",
+      "type": "Planetary nebula",
+      "distanceFromEarth": { "value": 2283, "unit": "ly" },
+      "description": "A glowing shell of gas shed by a dying star.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "andromeda-galaxy",
+      "name": "Andromeda Galaxy (M31)",
+      "type": "Galaxy",
+      "distanceFromEarth": { "value": 2537000, "unit": "ly" },
+      "description": "The nearest large spiral galaxy to the Milky Way.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "triangulum-galaxy",
+      "name": "Triangulum Galaxy (M33)",
+      "type": "Galaxy",
+      "distanceFromEarth": { "value": 2730000, "unit": "ly" },
+      "description": "A spiral galaxy and member of the Local Group.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "bodes-galaxy",
+      "name": "Bode's Galaxy (M81)",
+      "type": "Galaxy",
+      "distanceFromEarth": { "value": 12000000, "unit": "ly" },
+      "description": "A bright spiral galaxy in the constellation Ursa Major.",
+      "sourceId": "curated-estimate"
+    },
+    {
+      "id": "whirlpool-galaxy",
+      "name": "Whirlpool Galaxy (M51)",
+      "type": "Galaxy",
+      "distanceFromEarth": { "value": 31000000, "unit": "ly" },
+      "description": "A well-known spiral galaxy interacting with a smaller companion.",
+      "sourceId": "curated-estimate"
+    }
+  ]
+}
