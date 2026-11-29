@@ -278,15 +278,15 @@ public partial class Form1 : Form
         grid.Columns.Add("ETA", "ETA");
         grid.Columns["Name"]!.Width = 190;
         grid.Columns["Destination"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        grid.Columns["Destination"]!.FillWeight = 64;
+        grid.Columns["Destination"]!.FillWeight = 60;
         grid.Columns["Distance"]!.Width = 144;
-        grid.Columns["Speed"]!.Width = 140;
+        grid.Columns["Speed"]!.Width = 168;
         grid.Columns["ETA"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
         grid.Columns["ETA"]!.FillWeight = 36;
         grid.Columns["Name"]!.MinimumWidth = 170;
         grid.Columns["Destination"]!.MinimumWidth = 150;
         grid.Columns["Distance"]!.MinimumWidth = 144;
-        grid.Columns["Speed"]!.MinimumWidth = 140;
+        grid.Columns["Speed"]!.MinimumWidth = 168;
         grid.Columns["ETA"]!.MinimumWidth = 130;
 
         grid.ColumnHeadersDefaultCellStyle.BackColor = CardColor;
@@ -496,8 +496,8 @@ public partial class Form1 : Form
         return starship.TravelMode switch
         {
             TravelMode.Docked => "Docked",
-            TravelMode.Sublight => $"{starship.TravelSpeedFractionOfLight * 100:N1}% c",
-            TravelMode.FasterThanLight => $"{starship.TravelSpeedFractionOfLight:N0} c",
+            TravelMode.Sublight => $"{starship.TravelSpeedFractionOfLight * 100:N1}% PSL",
+            TravelMode.FasterThanLight => $"{starship.TravelSpeedFractionOfLight:N0} c SOL",
             _ => "Unknown"
         };
     }
